@@ -1,0 +1,11 @@
+#compiles java file
+*.class 
+#netbeans file
+*.form
+
+#logs
+*.log
+
+#othes
+*.jar
+*.txt
