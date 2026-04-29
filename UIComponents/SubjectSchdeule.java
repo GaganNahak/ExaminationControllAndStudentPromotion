@@ -62,16 +62,10 @@ int examId;
        Message m=exs.getSub(sem, branch, batch);
        List<SubjectList> subList=new ArrayList<>();
        subList=(List<SubjectList>) m.data;
-       
-
-        
 
         header = new javax.swing.JPanel();
         title = new javax.swing.JLabel();
         contPanel = new javax.swing.JPanel();
-        numSubLabel = new javax.swing.JLabel();
-        numofSubField = new javax.swing.JSpinner();
-        okBtn = new javax.swing.JButton();
         subScroller = new javax.swing.JScrollPane();
         subScrollPanel = new javax.swing.JPanel();
         subBtn = new javax.swing.JButton();
@@ -98,23 +92,7 @@ int examId;
         contPanel.setBackground(new java.awt.Color(51, 0, 51));
         contPanel.setLayout(null);
 
-        numSubLabel.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        numSubLabel.setForeground(new java.awt.Color(255, 255, 255));
-        numSubLabel.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
-        numSubLabel.setText("No. Of Subject:");
-        contPanel.add(numSubLabel);
-        numSubLabel.setBounds(575, 20, 120, 30);
-
-        numofSubField.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        contPanel.add(numofSubField);
-        numofSubField.setBounds(705, 22, 70, 30);
-
-        okBtn.setBackground(new java.awt.Color(255, 204, 0));
-        okBtn.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
-        okBtn.setForeground(new java.awt.Color(255, 255, 255));
-        okBtn.setText("OK");
-        contPanel.add(okBtn);
-        okBtn.setBounds(785, 30, 60, 20);
+        
 
         subScroller.setBackground(new java.awt.Color(102, 0, 102));
 
@@ -216,20 +194,8 @@ int examId;
                     
         // System.out.println(subjectList.getSubName());
        }
-        okBtn.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                  int y = 10;
-                 count=(int) numofSubField.getValue();
-                 System.out.println(count);
-                if(count>7){
-                    JOptionPane.showMessageDialog(null,"Maximum 7 subjects per Exam");
-                    return;
-                }
-                else if(count<1){
-                    JOptionPane.showMessageDialog(null,"Atleast 1 subject per Exam");
-                    return;
-                }
+        
+                 
                
                 
                 subBtn.addActionListener(new ActionListener() {
@@ -244,11 +210,10 @@ int examId;
                     
                     }
                 });
-                subScrollPanel.setPreferredSize(new java.awt.Dimension(850, y));
+                
                 
                     
-            }
-        });
+            
 
     }// </editor-fold>//GEN-END:initComponents
 
@@ -260,9 +225,6 @@ int examId;
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel contPanel;
     private javax.swing.JPanel header;
-    private javax.swing.JLabel numSubLabel;
-    private javax.swing.JSpinner numofSubField;
-    private javax.swing.JButton okBtn;
     private javax.swing.JButton subBtn;
     private javax.swing.JPanel subScrollPanel;
     private javax.swing.JScrollPane subScroller;

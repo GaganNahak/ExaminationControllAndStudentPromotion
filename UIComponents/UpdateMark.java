@@ -18,6 +18,8 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -230,7 +232,6 @@ public class UpdateMark extends javax.swing.JFrame {
             semCombo.addItem(sems[i]);
             
         }
-        // exs.getSem(e.getItem().toString());
         }
                 
             }
@@ -354,6 +355,13 @@ public class UpdateMark extends javax.swing.JFrame {
                     dispose();
                 }
               
+            }
+        });
+        stTable.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                stTable.setSelectionBackground(Color.GREEN);
+                stTable.setSelectionForeground(Color.gray);
             }
         });
         bckBtn.addActionListener(new ActionListener() {

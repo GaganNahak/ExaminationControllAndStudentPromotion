@@ -195,13 +195,7 @@ public class ExamSchedule extends javax.swing.JFrame {
         rightPanel.add(edtBtn);
         edtBtn.setBounds(230, 270, 80, 30);
 
-        // rmvBtn.setBackground(new java.awt.Color(153, 0, 51));
-        // rmvBtn.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
-        // rmvBtn.setForeground(new java.awt.Color(255, 255, 255));
-        // rmvBtn.setText("Remove");
-        // rmvBtn.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
-        // rightPanel.add(rmvBtn);
-        // rmvBtn.setBounds(90, 340, 75, 30);
+      
 
         svBtn.setBackground(new java.awt.Color(0, 102, 102));
         svBtn.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
@@ -363,26 +357,10 @@ semCombo.addItemListener(new ItemListener() {
        JOptionPane.showMessageDialog(null, m.message); 
     }
     svBtn.setEnabled(false);
-    // rmvBtn.setEnabled(false);
+    
         }
     });
-    // rmvBtn.addActionListener(new ActionListener() {
-    //     @Override
-    //     public void actionPerformed(ActionEvent e) {
-    //         if(subjTable.isEditing()){
-    //             subjTable.getCellEditor().stopCellEditing();
-    //         }
-    // ExamService exs=new ExamService();
-    // Message m=exs.updtadeExam(subId, examId, updatedDate, updatedStTime, updatedEnTime,true);
-    // if(m.isValid){
-    //     JOptionPane.showMessageDialog(null, m.message);
-    // }else{
-    //    JOptionPane.showMessageDialog(null, m.message); 
-    // }
-    // svBtn.setEnabled(false);
-    // rmvBtn.setEnabled(false);
-    //     }
-    // });
+   
     }// </editor-fold>//GEN-END:initComponents
 
    //GEN-LAST:event_semComboActionPerformed

@@ -98,4 +98,43 @@ public class UserDao {
         }
         return users;
     }
+    public static boolean updateUser(String fName,String role,int prio,int id){
+        String qry="update user set fullName=?,role=?,priority=? where id=?";
+        Connection conn;
+        PreparedStatement ps;
+        try {
+            conn=DatabaseConn.getConnection();
+            ps=conn.prepareStatement(qry);
+            ps.setString(1, fName);
+             ps.setString(2, role);
+             ps.setInt(3, prio);
+             ps.setInt(4, id);
+           int row=  ps.executeUpdate();
+           if(row>0){
+            return true;
+           }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+    public static boolean deleteUser(int id){
+        String qry="delete from user where id=?";
+        Connection conn;
+        PreparedStatement ps;
+        try {
+            conn=DatabaseConn.getConnection();
+            ps=conn.prepareStatement(qry);
+            ps.setInt(1, id);
+        int row=    ps.executeUpdate();
+            if (row>0) {
+               return true; 
+            }
+        } catch (Exception e) {
+            // TODO: handle exception
+            e.printStackTrace();
+        }
+        return false;
+    }
 }

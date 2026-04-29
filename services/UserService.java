@@ -56,6 +56,33 @@ public class UserService {
             return new Message<>(false, "Internal Error !!", null);
        
     }
+    public Message updateUser(String fName,String role,int oldPrio,int id,int prio){
+        if(oldPrio==1){
+            System.out.println(prio);
+            return new Message<>(false, "Cannot Update User With Priority 1", null);
+        }
+        else if (!(fName.isEmpty() || role.isEmpty()) ) {
+          boolean isUserUpdated=  UserDao.updateUser(fName, role, prio, id);
+          if(isUserUpdated){
+            return new Message<>(isUserUpdated, "User Updated", null);
+          }
+        }
+        return new Message<>(false, "Failled To Update User", null);
+    }
+
+    public Message deleteUser(int id,int prio){
+        if (prio==1) {
+          return new Message<>(false, "Cannot Delete User With Priority 1", null);  
+        }
+        else{
+           boolean isUserDeleted= UserDao.deleteUser(id);
+           if (isUserDeleted) {
+            return new Message<>(isUserDeleted, "User Deleted", null);
+           }
+        }
+        return new Message<>(false, "Failled To Delete", null);
+    }
+
     public Message getAllUsers(){
 
         List<User> user=UserDao.fetchUser();

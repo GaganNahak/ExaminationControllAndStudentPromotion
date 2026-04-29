@@ -5,8 +5,11 @@
 package UIComponents;
 
 import java.util.*;
+import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 import java.nio.file.OpenOption;
 import java.time.LocalDateTime;
 
@@ -160,6 +163,7 @@ public class Usercreation extends javax.swing.JFrame {
         prioCombo.setForeground(new java.awt.Color(255, 255, 255));
         leftPanel.add(prioCombo);
         prioCombo.setBounds(140, 260, 90, 30);
+        prioCombo.addItem("SELECT");
         prioCombo.addItem("1");
         prioCombo.addItem("2");
         prioCombo.setEditable(false);
@@ -176,17 +180,20 @@ public class Usercreation extends javax.swing.JFrame {
         editBtn.setBackground(new java.awt.Color(0, 51, 51));
         editBtn.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         editBtn.setForeground(new java.awt.Color(255, 255, 255));
-        editBtn.setText("Edit");
+        editBtn.setText("Save Edit");
         editBtn.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         leftPanel.add(editBtn);
-        editBtn.setBounds(240, 310, 100, 40);
+        editBtn.setBounds(210, 310, 150, 40);
+        editBtn.setEnabled(false);
 
         rmBtn.setBackground(new java.awt.Color(204, 0, 0));
         rmBtn.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+         rmBtn.setForeground(new java.awt.Color(255, 255, 255));
         rmBtn.setText("Delete");
         rmBtn.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         leftPanel.add(rmBtn);
         rmBtn.setBounds(40, 370, 110, 40);
+        rmBtn.setEnabled(false);
 
         svBtn.setBackground(new java.awt.Color(0, 153, 51));
         svBtn.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
@@ -195,29 +202,14 @@ public class Usercreation extends javax.swing.JFrame {
         svBtn.setBorder(new javax.swing.border.SoftBevelBorder(javax.swing.border.BevelBorder.RAISED));
         leftPanel.add(svBtn);
         svBtn.setBounds(230, 370, 110, 40);
+        svBtn.setEnabled(false);
 
         getContentPane().add(leftPanel);
         leftPanel.setBounds(0, 50, 370, 430);
 
-        UserService us=new UserService();
-        Message m=us.getAllUsers();
-        users= (List<User>) m.data;
-        userTable.setBackground(new java.awt.Color(255, 255, 255));
-        userTable.setForeground(new java.awt.Color(0, 0, 0));
-        DefaultTableModel model=new DefaultTableModel();
-        model.addColumn("UID");
-        model.addColumn("Full Name");
-          model.addColumn("Role");
-           model.addColumn("Priority");
-           for (User user : users) {
-            model.addRow(new Object[]{
-                user.getId(),
-                user.getName(),
-                user.getRole(),
-                user.getPrio()
-            });
-           }
-userTable.setModel(model);
+        geneRateUserTabel();
+
+        
         userScroll.setViewportView(userTable);
 
         getContentPane().add(userScroll);
@@ -245,9 +237,68 @@ userTable.setModel(model);
                 pswdField.setText(dt.toString().substring(0, 19));
                 roleField.setEditable(true);
                 prioCombo.setEditable(true);
+                svBtn.setEnabled(true);
             }
         });
-
+        svBtn.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                UserService us=new UserService();
+               boolean isUserCreated= us.useraddValidator(fnField.getText(),pswdField.getText(),roleField.getText(),Integer.parseInt(prioCombo.getSelectedItem().toString()) );
+               if(isUserCreated){
+                JOptionPane.showMessageDialog(null,"User Created Successfully");
+                geneRateUserTabel();
+               }
+               else{
+                 JOptionPane.showMessageDialog(null,"Something Went Wrong !");
+               }
+            }
+        });
+        userTable.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                editBtn.setEnabled(true);
+                rmBtn.setEnabled(true);
+                createBtn.setEnabled(false);
+                svBtn.setEnabled(false);
+                int row=userTable.getSelectedRow();
+                fnField.setText(userTable.getValueAt(row, 1).toString());
+                roleField.setText(userTable.getValueAt(row,2).toString());
+                prioCombo.setSelectedItem(userTable.getValueAt(row, 3).toString());
+                fnField.setEditable(true);
+                roleField.setEditable(true);
+                prioCombo.setEditable(true);
+                userTable.setSelectionBackground(Color.lightGray);
+            }
+        });
+        editBtn.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                UserService us=new UserService();
+                int row=userTable.getSelectedRow();
+                Message m=us.updateUser(fnField.getText(),roleField.getText(),Integer.parseInt(userTable.getValueAt(row, 3).toString()) ,Integer.parseInt(userTable.getValueAt(row, 0).toString()),Integer.parseInt(prioCombo.getSelectedItem().toString()) );
+                    JOptionPane.showMessageDialog(null, m.message);
+                    geneRateUserTabel();
+                
+            }
+        });
+        rmBtn.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                UserService us=new UserService();
+                int row=userTable.getSelectedRow();
+              Message m=  us.deleteUser(Integer.parseInt(userTable.getValueAt(row, 0).toString()),Integer.parseInt(userTable.getValueAt(row, 3).toString()));
+              JOptionPane.showMessageDialog(null, m.message);
+               geneRateUserTabel();
+            }
+        });
+        userScroll.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                reset();
+                userTable.setSelectionBackground(null);
+            }
+        });
         // pack();
     }// </editor-fold>//GEN-END:initComponents
 
@@ -277,5 +328,43 @@ userTable.setModel(model);
     private javax.swing.JLabel title;
     private javax.swing.JScrollPane userScroll;
     private javax.swing.JTable userTable;
+    private void reset(){
+         fnField.setText("");
+                    roleField.setText("");
+                    prioCombo.setSelectedItem("SELECT");
+                    svBtn.setEnabled(false);
+                    rmBtn.setEnabled(false);
+                    editBtn.setEnabled(false);
+                    createBtn.setEnabled(true);
+    }
+    private void geneRateUserTabel(){
+        UserService us=new UserService();
+        Message m=us.getAllUsers();
+        users= (List<User>) m.data;
+        userTable.setBackground(new java.awt.Color(255, 255, 255));
+        userTable.setForeground(new java.awt.Color(0, 0, 0));
+        DefaultTableModel model=new DefaultTableModel(){
+            public boolean isCellEditable(int row,int column){
+                return false;
+            }
+        };
+        model.addColumn("UID");
+        model.addColumn("Full Name");
+          model.addColumn("Role");
+           model.addColumn("Priority");
+           for (User user : users) {
+            model.addRow(new Object[]{
+                user.getId(),
+                user.getName(),
+                user.getRole(),
+                user.getPrio()
+            });
+           }
+userTable.setModel(model);
+userTable.getTableHeader().setReorderingAllowed(false);
+userTable.getTableHeader().setResizingAllowed(false);
+reset();
+
+    }
     // End of variables declaration//GEN-END:variables
 }

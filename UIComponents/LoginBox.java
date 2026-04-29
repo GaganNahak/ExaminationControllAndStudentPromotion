@@ -50,6 +50,7 @@ public class LoginBox extends javax.swing.JFrame {
         setSize(600,500);
         setVisible(true);
         setLocationRelativeTo(null);
+        setResizable(false);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
 
         pwdLabel.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N

@@ -4,12 +4,14 @@
  */
 package UIComponents;
 
+import java.awt.Color;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.FocusAdapter;
 import java.awt.event.FocusEvent;
 import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
+import java.awt.event.MouseAdapter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -18,6 +20,8 @@ import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
+
+import org.w3c.dom.events.MouseEvent;
 
 import model.User;
 import services.ExamService;
@@ -203,20 +207,12 @@ public class ExamAttendence extends javax.swing.JFrame {
                 subList=(List<SubjectList>) m.data;
                  for (SubjectList subject : subList) {
                    
-                    subCombo.addItem(subject.getSubName());
-                    
-                    System.out.println(subject.getSubName());
-                    
-                    
+                    subCombo.addItem(subject.getSubName());                    
                  }
                 }
                 
             }
         });
-        
-
-        
-
         suLabel.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         suLabel.setForeground(new java.awt.Color(255, 255, 255));
         suLabel.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -355,13 +351,19 @@ public class ExamAttendence extends javax.swing.JFrame {
         if(!(brchCombo.getSelectedItem().equals("SELECT")) && e.getStateChange()==ItemEvent.SELECTED){
         ExamService exs=new ExamService();
         int totalSem= exs.getSem(brchCombo.getSelectedItem().toString());
-        System.out.println(totalSem);
         for(int i=0;i<totalSem;i++){
             semCombo.addItem(sems[i]);
             
         }
-        // exs.getSem(e.getItem().toString());
+       
         }
+    }
+});
+stTable.addMouseListener(new MouseAdapter() {
+    @Override
+    public void mouseClicked(java.awt.event.MouseEvent e) {
+        stTable.setSelectionBackground(Color.GREEN);
+                stTable.setSelectionForeground(Color.gray);
     }
 });
 

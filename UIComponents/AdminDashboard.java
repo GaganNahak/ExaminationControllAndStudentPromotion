@@ -76,6 +76,7 @@ public class AdminDashboard extends javax.swing.JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
                 dispose();
+                
             }
         });
 
