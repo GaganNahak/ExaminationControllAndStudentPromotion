@@ -240,6 +240,14 @@ public class AdminDashboard extends javax.swing.JFrame {
         getContentPane().add(stPromote);
         stPromote.setBounds(700, 140, 250, 40);
 
+        stPromote.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                Promotion pr=new Promotion();
+                pr.setVisible(true);
+            }
+        });
+
         scheduleBtn.setBackground(new java.awt.Color(65, 234, 78));
         scheduleBtn.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         scheduleBtn.setForeground(new java.awt.Color(255, 255, 255));

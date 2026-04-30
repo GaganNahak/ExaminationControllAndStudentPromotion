@@ -48,11 +48,12 @@ public class ExamDao {
       ps.setString(4, exam.getSem());
       int isStored = ps.executeUpdate();
       if (isStored > 0) {
-        String query2 = "SELECT examID from exam where examName=? and batch=? and branch=? ";
+        String query2 = "SELECT examID from exam where examName=? and batch=? and branch=? and Semester=?";
         PreparedStatement ps2 = dbc.prepareStatement(query2);
         ps2.setString(1, exam.getExName());
         ps2.setString(2, exam.getBatch());
         ps2.setString(3, exam.getBranch());
+        ps2.setString(4, exam.getSem());
         ResultSet rs = ps2.executeQuery();
         if (rs.next()) {
           exam.setId(rs.getInt("examID"));
